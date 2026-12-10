@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Part 1</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body {
+        text-align: center;
+        }
+        .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        flex-wrap: wrap;
+        margin: 50px;
+        }
+        button {
+        font-size: 40px;
+        padding: 20px;
+        border: 2px solid #000000;
+        background: #ffffff;
+        }
+    </style>
+</head>
+    <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const animals = [
+        { name: "dog", sound: "woof" },
+        { name: "cat", sound: "meow" },
+        { name: "pig", sound: "oink" },
+        { name: "cow", sound: "moo" },
+        ];
+
+        function AnimalButton({ animal }) {
+        const handleClick = () => {
+            alert(`the ${animal.name} goes ${animal.sound}`);
+        };
+        return <button onClick={handleClick}>{animal.name}</button>;
+        }
+
+        function App() {
+        return (
+            <div>
+            <h1>Animal Flashcards</h1>
+            <div className="buttons">
+                {animals.map((animal) => (
+                <AnimalButton key={animal.name} animal={animal} />
+                ))}
+            </div>
+            </div>
+        );
+        }
+
+        ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+    </script>
+</body>
+</html>
